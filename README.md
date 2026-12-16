@@ -91,6 +91,17 @@ Owner references work for loaded AI and virtualization CRs without custom rules.
 
 Secrets are never listed or opened by this version. Their names appear under **References outside the loaded graph** when you select a referring object. A missing target may be outside the selected scope, forbidden, excluded, deleted, or not loaded; it is not proof of a broken reference.
 
+## Install from the published image
+
+Each version tag publishes the plugin image to GitHub Container Registry (see `.github/workflows/image.yml`): `ghcr.io/singlecheeze/resource-relationships:<version>-ocp4.22` and `:<version>`. To deploy it without building anything:
+
+```bash
+export IMAGE=ghcr.io/singlecheeze/resource-relationships:0.5.12-ocp4.22
+bash scripts/deploy.sh
+```
+
+The image also carries a default HTTPS config on port 9443 (certificate at `/var/serving-cert`), so console-plugin catalogs such as OpenShift Community Tools can install it with their own manifests.
+
 ## Quick deployment: build inside OpenShift using included assets
 
 Prerequisites: OpenShift 4.22, `oc`, Python 3, cluster-admin access for installing/enabling the plugin, a working internal image registry, and build-node access to the UBI nginx image. The build tools need no access to etcd. No Helm installation is required.
