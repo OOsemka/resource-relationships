@@ -51,7 +51,7 @@ jobs:
 
       - name: Build the image
         run: |
-          docker build -f Dockerfile.prebuilt \
+          docker build --provenance=false -f Dockerfile.prebuilt \
             --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
             --label org.opencontainers.image.revision="$GITHUB_SHA" \
             -t resource-relationships:ci .
