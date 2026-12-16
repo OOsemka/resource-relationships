@@ -147,7 +147,7 @@ If the build fails, inspect `oc logs -n resource-relationships build/BUILD-NAME`
 This performs the full source build in a container. It needs network access to npm and the UBI registries.
 
 ```bash
-export IMAGE=quay.io/YOUR-ORGANIZATION/resource-relationships:v0.5.11
+export IMAGE=quay.io/YOUR-ORGANIZATION/resource-relationships:v0.5.13
 podman build --platform linux/amd64 -t "$IMAGE" .
 podman push "$IMAGE"
 bash scripts/deploy.sh
